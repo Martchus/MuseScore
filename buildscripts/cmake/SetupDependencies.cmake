@@ -20,7 +20,7 @@
 
 include(GetPlatformInfo)
 
-set(EXTDEPS_DIR "${CMAKE_SOURCE_DIR}/muse_deps")
+set(EXTDEPS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/muse_deps")
 if (NOT EXISTS "${EXTDEPS_DIR}/buildtools/manifest.cmake")
     message(FATAL_ERROR "muse_deps submodule missing, run: git submodule update --init muse_deps")
 endif()

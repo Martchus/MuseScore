@@ -20,7 +20,7 @@
 
 set(MODULE_TEST iex_bww_tests)
 
-set(ENGRAVING_TEST_UTILS_DIR ${CMAKE_SOURCE_DIR}/src/engraving/tests/utils)
+set(ENGRAVING_TEST_UTILS_DIR ${PROJECT_SOURCE_DIR}/src/engraving/tests/utils)
 
 set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/environment.cpp

@@ -23,9 +23,11 @@
 file(GLOB TS_FILES ${CMAKE_CURRENT_LIST_DIR}/*.ts)
 
 if (MUE_RUN_LRELEASE)
-    add_custom_target(translations ALL
-        COMMENT "Generating .qm files" VERBATIM
-    )
+    if (NOT TARGET translations)
+        add_custom_target(translations ALL
+            COMMENT "Generating .qm files" VERBATIM
+        )
+    endif ()
 
     qt_add_lrelease(translations TS_FILES ${TS_FILES} NO_GLOBAL_TARGET QM_FILES_OUTPUT_VARIABLE QM_FILES)
 endif()
