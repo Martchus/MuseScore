@@ -83,12 +83,12 @@ mu::engraving::Excerpt* ExcerptNotation::excerpt() const
     return m_excerpt;
 }
 
-String ExcerptNotation::name() const
+muse::String ExcerptNotation::name() const
 {
     return m_excerpt->name();
 }
 
-void ExcerptNotation::setName(const String& name)
+void ExcerptNotation::setName(const muse::String& name)
 {
     bool changed = name != this->name();
     m_excerpt->setName(name);
@@ -98,7 +98,7 @@ void ExcerptNotation::setName(const String& name)
     }
 }
 
-void ExcerptNotation::undoSetName(const String& name)
+void ExcerptNotation::undoSetName(const muse::String& name)
 {
     if (name == this->name()) {
         return;
