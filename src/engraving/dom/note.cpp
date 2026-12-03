@@ -2637,8 +2637,12 @@ void Note::setHeadGroup(NoteHeadGroup val)
 int Note::ottaveCapoFret() const
 {
     const Chord* ch = chord();
-    Fraction segmentTick = ch->segment()->tick();
     const Staff* staff = this->staff();
+    if (!staff) {
+        return 0;
+    }
+
+    Fraction segmentTick = (ch && ch->segment()) ? ch->segment()->tick() : (ch ? ch->tick() : Fraction(0, 1));
 
     const CapoParams& capo = staff->capo(segmentTick);
     int capoFret = 0;
