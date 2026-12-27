@@ -27,7 +27,8 @@
 #include <memory>
 #include <limits>
 
-#include <QApplication> // for QApplication::cursorFlashTime()
+#include <QGuiApplication>
+#include <QStyleHints>
 #include <QKeySequence>
 #include <QPainter>
 #include <QRectF>
@@ -4367,7 +4368,7 @@ void NotationInteraction::blinkTextCursor()
 
 void NotationInteraction::startTextCursorBlinkTimer()
 {
-    const int cursorFlashTime = QApplication::cursorFlashTime() / 2;
+    const int cursorFlashTime = QGuiApplication::styleHints()->cursorFlashTime() / 2;
     if (cursorFlashTime > 0) {
         m_textCursorBlinkTimer.start(cursorFlashTime);
     } else {

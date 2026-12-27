@@ -42,15 +42,15 @@ target_sources(notationscene PRIVATE
     utilities/engravingitempreviewpainter.h
     utilities/percussionutilities.cpp
     utilities/percussionutilities.h
-)
 
-add_subdirectory(widgets)
+    widgets/editstyleutils.cpp
+    widgets/editstyleutils.h
+)
 
 target_link_libraries(notationscene PRIVATE
     notation
     muse::ui
     Qt::Quick
-    Qt::Widgets
 )
 
 if (MUE_BUILD_NOTATIONSCENE_QML)

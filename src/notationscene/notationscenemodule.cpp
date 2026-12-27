@@ -29,19 +29,6 @@
 #include "internal/qt/qtclipboard.h"
 #include "internal/qt/qtplatformuisettings.h"
 
-#include "widgets/breaksdialog.h"
-#include "widgets/editstaff.h"
-#include "widgets/editstringdata.h"
-#include "widgets/editstyle.h"
-#include "widgets/measureproperties.h"
-#include "widgets/pagesettings.h"
-#include "widgets/realizeharmonydialog.h"
-#include "widgets/selectdialog.h"
-#include "widgets/selectnotedialog.h"
-#include "widgets/stafftextpropertiesdialog.h"
-#include "widgets/transposedialog.h"
-#include "widgets/tupletdialog.h"
-
 using namespace mu::notation;
 using namespace muse;
 using namespace muse::modularity;
@@ -66,19 +53,6 @@ void NotationSceneModule::resolveImports()
 {
     auto ir = globalIoc()->resolve<muse::interactive::IInteractiveUriRegister>("notationscene");
     if (ir) {
-        ir->registerWidgetUri<EditStyle>(Uri("musescore://notation/style"));
-        ir->registerWidgetUri<PageSettings>(Uri("musescore://notation/pagesettings"));
-        ir->registerWidgetUri<MeasurePropertiesDialog>(Uri("musescore://notation/measureproperties"));
-        ir->registerWidgetUri<BreaksDialog>(Uri("musescore://notation/breaks"));
-        ir->registerWidgetUri<EditStaff>(Uri("musescore://notation/staffproperties"));
-        ir->registerWidgetUri<EditStringData>(Uri("musescore://notation/editstrings"));
-        ir->registerWidgetUri<TransposeDialog>(Uri("musescore://notation/transpose"));
-        ir->registerWidgetUri<SelectNoteDialog>(Uri("musescore://notation/selectnote"));
-        ir->registerWidgetUri<SelectDialog>(Uri("musescore://notation/selectelement"));
-        ir->registerWidgetUri<TupletDialog>(Uri("musescore://notation/othertupletdialog"));
-        ir->registerWidgetUri<StaffTextPropertiesDialog>(Uri("musescore://notation/stafftextproperties"));
-        ir->registerWidgetUri<RealizeHarmonyDialog>(Uri("musescore://notation/realizechordsymbols"));
-
         ir->registerQmlUri(Uri("musescore://notation/parts"), "MuseScore.NotationScene", "PartsDialog");
         ir->registerQmlUri(Uri("musescore://notation/selectmeasurescount"), "MuseScore.NotationScene", "SelectMeasuresCountDialog");
         ir->registerQmlUri(Uri("musescore://notation/editgridsize"), "MuseScore.NotationScene", "EditGridSizeDialog");

@@ -167,8 +167,6 @@ qt_add_qml_module(notationscene_qml
         styledialog/tupletcenteringselectormodel.h
         styledialog/voltaspagemodel.cpp
         styledialog/voltaspagemodel.h
-        timelineview.cpp
-        timelineview.h
 
     QML_FILES
         AbstractElementPopup.qml
@@ -250,7 +248,6 @@ qt_add_qml_module(notationscene_qml
         styledialog/TupletCenteringSelector.qml
         styledialog/VoltasPage.qml
         TempoView.qml
-        Timeline.qml
         UndoHistoryPanel.qml
         UndoRedoToolBar.qml
         ViewModeControl.qml
@@ -329,7 +326,6 @@ target_include_directories(notationscene_qml PRIVATE
 )
 
 target_link_libraries(notationscene_qml PRIVATE
-    Qt::Widgets # for QApplication
     muse::uicomponents_qml
     muse::workspace_qml # for the status bar
 )
