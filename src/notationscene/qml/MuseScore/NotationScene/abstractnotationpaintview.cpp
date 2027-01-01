@@ -113,6 +113,10 @@ void AbstractNotationPaintView::load()
 {
     TRACEFUNC;
 
+    if (m_loadCalled) {
+        return;
+    }
+
     m_loadCalled = true;
     m_inputController = std::make_unique<NotationViewInputController>(this, iocContext());
 
